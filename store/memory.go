@@ -22,27 +22,27 @@ func (db *Entity) PING() string {
 	return "PONG\r\n"
 }
 
-func (db *Entity) SET(key, value string) string {
+func (db *Entity) Set(key, value string) bool {
 	db.store[key] = value
 
-	return "OK\r\n"
+	return true
 }
 
-func (db *Entity) GET(key string) string {
+func (db *Entity) Get(key string) (string, bool) {
 	_, ok := db.store[key]
 	if ok {
-		return db.store[key]
+		return db.store[key], true
 	}
 
-	return "NOK\r\n"
+	return "", false
 }
 
-func (db *Entity) DEL(key string) string {
+func (db *Entity) Del(key string) bool {
 	_, ok := db.store[key]
 	if ok {
 		delete(db.store, key)
-		return "OK\r\n"
+		return true
 	}
 
-	return "NOK\r\n"
+	return false
 }
